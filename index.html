@@ -76,7 +76,6 @@
   input[type=text],input[type=email]{padding:8px 11px;border-radius:9px}
   .card{padding:11px;gap:7px}
   #make input[type=text],#make input[type=email]{max-width:250px;align-self:center;text-align:center}
-  #make label.check{justify-content:center}
 </style>
 <script type="importmap">
 { "imports": {
@@ -107,7 +106,6 @@
       <strong>💙 Send it with your name 👇</strong>
       <input type="text" id="name" autocapitalize="words" maxlength="30" placeholder="Your Name" required autocomplete="given-name">
       <input type="email" id="email" maxlength="120" placeholder="Your Email" required autocomplete="email">
-      <label class="check" id="offersRow"><input type="checkbox" id="offers"> Also send me news and offers</label>
       <button class="go">Make my surprise</button>
       <small id="privacy"></small>
     </form>
@@ -161,12 +159,12 @@ function send(data) {
 
 $("who").textContent = from || "A surprise";
 $("teaser").textContent = from ? "left you a New Year's surprise ✨" : "is waiting for you ✨";
-$("privacy").textContent = CONFIG.brand + " saves your name and email to make your link and tell you when it's opened, and sends offers only if you tick the box. To be deleted, write to " + CONFIG.contact + ".";
+$("privacy").textContent = "By tapping Make My Surprise, you agree to get emails and offers from " + CONFIG.brand + ". We save your name and email. Unsubscribe anytime by writing to " + CONFIG.contact + ".";
 
 // An email is only asked for when it can be saved (or on your own computer, to preview).
 const preview = ["localhost", "127.0.0.1"].includes(location.hostname);
 if (!CONFIG.endpoint && !preview) {
-  ["email", "offersRow", "privacy"].forEach(id => $(id).hidden = true);
+  ["email", "privacy"].forEach(id => $(id).hidden = true);
   $("email").required = false;
 }
 
@@ -431,7 +429,7 @@ $("make").onsubmit = e => {
   myId = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => (b % 36).toString(36)).join("");
   const url = location.origin + location.pathname + "?" + new URLSearchParams({ from: myName, id: myId });
   const asked = !$("email").hidden;
-  send({ type: "link", id: myId, name: myName, parent, email: asked ? $("email").value.trim() : "", offers: asked && $("offers").checked });
+  send({ type: "link", id: myId, name: myName, parent, email: asked ? $("email").value.trim() : "", offers: asked });
   $("link").textContent = url;
   setShares(url);
   $("peek").href = url + "&peek=1";
