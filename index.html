@@ -161,7 +161,7 @@ function send(data) {
 
 $("who").textContent = from || "A surprise";
 $("teaser").textContent = from ? "left you a New Year's surprise ✨" : "is waiting for you ✨";
-$("privacy").innerHTML = "By tapping Make My Surprise, you agree to get emails from<br>" + CONFIG.brand + ". Unsubscribe anytime by<br>writing to <span></span>";
+$("privacy").innerHTML = "By tapping Make My Surprise, you agree to get emails from<br>" + CONFIG.brand + ". Unsubscribe anytime<br>by writing to <span></span>";
 // the address keeps its own lettering, not the capital-every-word style
 $("privacy").lastChild.textContent = CONFIG.contact.replace(/^./, c => c.toUpperCase()).replace(/@./, at => at.toUpperCase());
 $("privacy").lastChild.style.textTransform = "none";
