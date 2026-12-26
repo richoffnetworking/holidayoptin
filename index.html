@@ -76,6 +76,8 @@
   input[type=text],input[type=email]{padding:8px 11px;border-radius:9px}
   .card{padding:11px;gap:7px}
   #make input[type=text],#make input[type=email]{max-width:250px;align-self:center;text-align:center}
+  #make{max-width:330px;padding:9px;gap:6px}
+  #make #privacy{font-size:.6rem;line-height:1.4;text-align:center}
 </style>
 <script type="importmap">
 { "imports": {
@@ -159,7 +161,10 @@ function send(data) {
 
 $("who").textContent = from || "A surprise";
 $("teaser").textContent = from ? "left you a New Year's surprise ✨" : "is waiting for you ✨";
-$("privacy").textContent = "By tapping Make My Surprise, you agree to get emails from " + CONFIG.brand + ". Unsubscribe anytime by writing to " + CONFIG.contact + ".";
+$("privacy").innerHTML = "By tapping Make My Surprise, you agree to get emails from<br>" + CONFIG.brand + ". Unsubscribe anytime by<br>writing to <span></span>";
+// the address keeps its own lettering, not the capital-every-word style
+$("privacy").lastChild.textContent = CONFIG.contact.replace(/^./, c => c.toUpperCase()).replace(/@./, at => at.toUpperCase());
+$("privacy").lastChild.style.textTransform = "none";
 
 // An email is only asked for when it can be saved (or on your own computer, to preview).
 const preview = ["localhost", "127.0.0.1"].includes(location.hostname);
