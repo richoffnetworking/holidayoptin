@@ -159,7 +159,7 @@ function send(data) {
 
 $("who").textContent = from || "A surprise";
 $("teaser").textContent = from ? "left you a New Year's surprise ✨" : "is waiting for you ✨";
-$("privacy").textContent = "By tapping Make My Surprise, you agree to get emails and offers from " + CONFIG.brand + ". We save your name and email. Unsubscribe anytime by writing to " + CONFIG.contact + ".";
+$("privacy").textContent = "By tapping Make My Surprise, you agree to get emails from " + CONFIG.brand + ". Unsubscribe anytime by writing to " + CONFIG.contact + ".";
 
 // An email is only asked for when it can be saved (or on your own computer, to preview).
 const preview = ["localhost", "127.0.0.1"].includes(location.hostname);
