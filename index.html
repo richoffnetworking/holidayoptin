@@ -458,14 +458,21 @@ function setShares(url) {
   $("wa").href = "https://wa.me/?text=" + encodeURIComponent(full);
   $("sms").href = "sms:?&body=" + encodeURIComponent(full);
   $("fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
-  $("ms").href = phone ? "fb-messenger://share?link=" + encodeURIComponent(url) : "https://www.messenger.com/";
+  $("ms").href = "https://www.messenger.com/";
   // Messenger and Facebook don't let a website fill in the message, so copy it for them to paste.
-  for (const id of ["ms", "fb"]) $(id).onclick = () => {
+  // On a phone, WhatsApp and Messenger are picked from the share menu: their app links can fail in Safari.
+  for (const id of ["wa", "ms", "fb"]) $(id).onclick = e => {
     const note = $("pasteNote");
-    navigator.clipboard.writeText(full).then(
-      () => note.textContent = "Message copied. Paste it into your post or chat.",
-      () => note.textContent = "Copy your link below and add it to your message.");
-    note.hidden = false;
+    if (id !== "wa") {
+      navigator.clipboard.writeText(full).then(
+        () => note.textContent = "Message copied. Paste it into your post or chat.",
+        () => note.textContent = "Copy your link below and add it to your message.");
+      note.hidden = false;
+    }
+    if (id !== "fb" && phone && navigator.share) {
+      e.preventDefault();
+      navigator.share({ text: SHARE_TEXT, url }).catch(() => {});
+    }
   };
 }
 
