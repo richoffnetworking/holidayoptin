@@ -469,12 +469,12 @@ function setShares(url) {
     }
     if (id !== "fb" && phone && navigator.share) {
       e.preventDefault();
-      navigator.share({ text: SHARE_TEXT, url }).catch(() => {});
+      navigator.share({ text: full }).catch(() => {});   // one piece, so "Copy" in that menu keeps the message
     }
   };
 }
 
-$("copy").onclick = () => navigator.clipboard.writeText($("link").textContent)
+$("copy").onclick = () => navigator.clipboard.writeText(SHARE_TEXT + " " + $("link").textContent)
   .then(() => $("copy").textContent = "Copied ✓", () => $("copy").textContent = "Press and hold the link below");
 
 // ---- Falling snow and fireworks (drawn over the 3D scene) ----
